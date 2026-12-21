@@ -15,4 +15,13 @@ fn main() {
         let ok = if want { value == (low + high * 128) as u64 && d.count == 0 } else { value == 7000 && rc == (if len == 1 { -4 } else { -3 }) };
         law(k, want, rc == 1, ok); k += 1;
     } } } }
+    for sv in -8..9 {
+        var buf: u8[10] = [0; 10];
+        let u = io_varint::zigzag_encode(sv);
+        let n = io_varint::encode_int(sv, buf[..]);
+        var d = io_varint::Decoder { .. }; var pos = 0; var out: i64 = 0;
+        let rc = io_varint::decode_int(d, buf[0..n], pos, true, out);
+        law(k, true, rc == 1, out == sv && pos == n && n == io_varint::encoded_len(u) && io_varint::zigzag_decode(u) == sv);
+        k += 1;
+    }
 }

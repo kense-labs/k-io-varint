@@ -19,5 +19,14 @@ fn main() {
     assert(io_varint::varint_diagnostic(io_varint::decode_uint(d, "\x02", pos, true, out)) == "overflow" && d.count == 9 && pos == 0 && out == 99);
     assert(io_varint::decode_uint(d, "\x01\0", pos, true, out) == 1 && out == max && pos == 1);
     assert(io_varint::decode_uint(d, "\x01\0", pos, true, out) == 1 && out == 0 && pos == 2);
+    assert(io_varint::encoded_len(0) == 1 && io_varint::encoded_len(127) == 1 && io_varint::encoded_len(128) == 2 && io_varint::encoded_len(max) == 10);
+    assert(io_varint::zigzag_encode(0) == 0 && io_varint::zigzag_encode(-1) == 1 && io_varint::zigzag_encode(1) == 2 && io_varint::zigzag_encode(-2) == 3);
+    assert(io_varint::zigzag_decode(0) == 0 && io_varint::zigzag_decode(1) == -1 && io_varint::zigzag_decode(2) == 1 && io_varint::zigzag_decode(3) == -2);
+    var sbuf: u8[10] = [0; 10];
+    let slen = io_varint::encode_int(-150, sbuf[..]);
+    assert(slen == 2);
+    io_varint::reset(d);
+    var spos = 0; var sout: i64 = 0;
+    assert(io_varint::decode_int(d, sbuf[0..slen], spos, true, sout) == 1 && sout == -150 && spos == slen);
     print("E2E OK");
 }

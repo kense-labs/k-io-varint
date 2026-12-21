@@ -3,8 +3,15 @@
 建议导入名为 `io_varint`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-decode_uint(input, options) -> Result
-varint_diagnostic(error) -> Diagnostic
+decode_uint(d, src, pos, eof, out) -> i64
+encode_uint(value, dst) -> i64
+encoded_len(value) -> i64
+zigzag_encode(v) -> u64
+zigzag_decode(u) -> i64
+encode_int(value, dst) -> i64
+decode_int(d, src, pos, eof, out) -> i64
+reset(d)
+varint_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

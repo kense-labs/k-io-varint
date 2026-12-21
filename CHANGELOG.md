@@ -2,6 +2,12 @@
 
 All notable changes to `k-io-varint` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `encoded_len`, `zigzag_encode`, `zigzag_decode`, `encode_int`, `decode_int`, and `reset` to `io_varint`.
+- Extended E2E tests and formal verification model to cover ZigZag signed varint round-trips and encoded length queries.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

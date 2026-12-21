@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-规范无符号 LEB128，覆盖 u64，最多十字节。解码每次消费一个值或保存前缀，拒绝非最短编码、溢出和流末截断，错误不提交当前分片。编码目标不足返回零且不写入。不支持有符号或 ZigZag 编码。
+规范 LEB128 变长整数编解码，覆盖 `u64` 与 ZigZag 有符号 `i64`，最多十字节。解码每次消费一个值或保存前缀，拒绝非最短编码、溢出和流末截断，错误不提交当前分片。编码目标不足返回零且不写入。支持 `decode_uint`、`encode_uint`、`encoded_len`、`zigzag_encode`、`zigzag_decode`、`encode_int`、`decode_int` 与 `reset`。
 
 ## Architecture
 

@@ -33,3 +33,25 @@ inline fn encode_uint(value: u64, dst: u8[:]) -> i64 {
     for i in m { d[i] = s[i]; }
     return cnt;
 }
+inline fn reset(d: Decoder&) { d.partial = 0; d.count = 0; }
+inline fn encoded_len(value: u64) -> i64 {
+    var v = value;
+    var n: i64 = 1;
+    while v >= 128 { v >>= 7; n += 1; }
+    return n;
+}
+inline fn zigzag_encode(v: i64) -> u64 {
+    return ((v << 1) ^ (v >> 63)) as u64;
+}
+inline fn zigzag_decode(u: u64) -> i64 {
+    return ((u >> 1) ^ (0 - (u & 1))) as i64;
+}
+inline fn encode_int(value: i64, dst: u8[:]) -> i64 {
+    return encode_uint(zigzag_encode(value), dst);
+}
+inline fn decode_int(d: Decoder&, src: const u8[:], pos: i64&, eof: bool, out: i64&) -> i64 {
+    var u: u64 = 0;
+    let rc = decode_uint(d, src, pos, eof, u);
+    if rc == 1 { out = zigzag_decode(u); }
+    return rc;
+}
