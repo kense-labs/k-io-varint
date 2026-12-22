@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f1e04c3d97f011e0ac3f32b166c575f24bfc97a3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2b7c2a77b723b9f9ccac378e42c99928a9960546`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为规范无符号 LEB128，覆盖 u64，最多十字节。解码每次消费一个值或保存前缀，拒绝非最短编码、溢出和流末截断，错误不提交当前分片。编码目标不足返回零且不写入。不支持有符号或 ZigZag 编码。
-- [独立判据及枚举](model.k) 生成 240 个观察值，期望为真的有 96 个，为假的有 144 个。
+- [独立判据及枚举](model.k) 生成 257 个观察值，期望为真的有 113 个，为假的有 144 个。
 - 输入边界为低七位 0–7、高位 0–4，切点 0–2，完整或截断。独立乘加判定整数值和错误种类，检查拒绝保留。端到端以 u64 最大值遍历 512 种切分及第十字节溢出后的恢复。
-- 契约文件 SHA-256 为 `bd94545ebbc00875d8cf7b182c8dd33d0958d94a33ebcb2ef9d70aae9479d6a3`。
+- 契约文件 SHA-256 为 `384e44b03d97fef3660fcd22e86350bca9f76c1f3c2d2a4a821c54551d7b2514`。
 
 ## 结果
 
 ```text
-states: 479 generated, 240 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=239 Evaluate=239
+states: 513 generated, 257 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=256 Evaluate=256
 VERDICT: PASS
-states: 481 generated, 241 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=240 Evaluate=240
+states: 515 generated, 258 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=257 Evaluate=257
 VERDICT: PASS
 ```
 
